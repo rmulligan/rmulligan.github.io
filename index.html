@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ryan Mulligan</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --border: #e8e6e1;
+      --text: #1a1a18;
+      --muted: #6b6b67;
+      --accent: #2d5a8e;
+      --accent-light: #e8f0f9;
+      --mono: 'SF Mono', 'Fira Code', 'Fira Mono', monospace;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Header ── */
+    header {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header .wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .tagline {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    .links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ── Sections ── */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    h2 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    .callout {
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: #1e3a5f;
+    }
+
+    /* ── Architecture ── */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .arch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .arch-card h3 {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .arch-card .label {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .arch-card p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .arch-flow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 24px 0 8px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .arch-flow .node {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 12px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .arch-flow .arrow { color: var(--border); font-size: 1rem; }
+
+    /* ── Research ── */
+    .paper-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 12px;
+    }
+
+    .paper-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .paper-card p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge.ready {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 40px 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.5rem; }
+      .arch-grid { grid-template-columns: 1fr; }
+      footer .wrap { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <h1>Ryan Mulligan</h1>
+      <p class="tagline">I build AI systems with explicit internal state machinery — cognitive architecture for language models that can be inspected, steered, and understood.</p>
+      <div class="links">
+        <a href="mailto:ryan@mulligan.dev">&#9993; ryan@mulligan.dev</a>
+        <a href="https://github.com/rmulligan" target="_blank">&#128196; github.com/rmulligan</a>
+        <a href="https://github.com/rmulligan/lilly-steering" target="_blank">&#128295; lilly-steering</a>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>The Work</h2>
+      <p>Most language models are black boxes. You can probe them, steer them from the outside, and reverse-engineer what they seem to be doing. For the past year I've been working on the complement to that: building explicit cognitive machinery into a model so the internal state isn't something you recover after the fact but something that exists, can be read, and drives behavior in real time.</p>
+
+      <p>The system is called Lilly. It runs on Qwen3-8B with an 8-dimensional emotional field grounded in Plutchik's primary emotions (joy, trust, fear, surprise, sadness, disgust, anger, anticipation) that drives activation steering during inference via hooks into the model's MLP layers. The emotional state isn't computed after generation — it shapes generation as it happens.</p>
+
+      <div class="callout">
+        The open question at the center of this work: when a model's behavior is being shaped by its own past emotional responses to similar situations, does it have any introspective access to that fact? Building from the inside creates a different kind of test for that question than probing from the outside.
+      </div>
+
+      <p>The steering substrate is a trained sparse autoencoder with 163,840 features extracted from Qwen3-8B's MLP layers via TransformerLens. An evolutionary system called Evalatis manages a population of steering vectors that crystallize from the model's activation history and compete through a selection process weighted by affinity and recency. A component called the AffectiveResonator queries episodic memory for similar past situations, computes a weighted valence from them, and injects a blended steering vector at inference time.</p>
+
+      <p>The model is, in a concrete sense, being steered by its own past emotional responses to similar situations. Seventeen years of engineering and a lot of reading got me here.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Architecture</h2>
+
+      <div class="arch-flow">
+        <span class="node">Current context</span>
+        <span class="arrow">&#8594;</span>
+        <span class="node">Episodic memory</span>
+        <span class="arrow">&#8594;</span>
+        <span class="node">AffectiveResonator</span>
+        <span class="arrow">&#8594;</span>
+        <span class="node">8D affect state</span>
+        <span class="arrow">&#8594;</span>
+        <span class="node">Evalatis</span>
+        <span class="arrow">&#8594;</span>
+        <span class="node">Layer injection</span>
+      </div>
+
+      <div class="arch-grid">
+        <div class="arch-card">
+          <span class="label">affective_system.py</span>
+          <h3>8D Plutchik Emotional Field</h3>
+          <p>Primary emotions as orthogonal dimensions. Secondary emotions emerge from adjacent primary pairs exceeding a co-activation threshold. Three innate valence sources: coherence, epistemic, relational.</p>
+        </div>
+        <div class="arch-card">
+          <span class="label">affective_resonator.py</span>
+          <h3>AffectiveResonator</h3>
+          <p>Queries episodic memory for k-nearest past situations. Computes weighted valence from retrieved affective states. Injects blended steering vector at transformer layers 14-18.</p>
+        </div>
+        <div class="arch-card">
+          <span class="label">evalatis.py</span>
+          <h3>Evalatis</h3>
+          <p>Evolutionary activation steering. Vectors crystallize from activation history, spawn children via blend-with-mutation, compete on affinity x staleness. Phase-modulated EMA rates across a 6-stage cognitive cycle.</p>
+        </div>
+        <div class="arch-card">
+          <span class="label">SAELens / TransformerLens</span>
+          <h3>SAE Substrate</h3>
+          <p>163,840-feature sparse autoencoder transcoders trained on Qwen3-8B MLP layers. Provides an interpretable, sparse basis for all steering vectors in the Evalatis population.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Research</h2>
+
+      <div class="paper-card">
+        <h3>Self-Steering Cognitive AI: Evalatis, Active Inference, and 8D Affect Steering in Live LLM Systems</h3>
+        <p>Novel contributions: Evalatis evolutionary steering, 8D Plutchik emotional field with wave-packet interference, Active Inference integration across a 6-phase cognitive cycle, SAE features as live perceptual substrate.</p>
+        <span class="badge">&#9679; Preprint in preparation</span>
+      </div>
+
+      <div class="paper-card">
+        <h3>lilly-steering</h3>
+        <p>Core affect steering and evolutionary activation architecture: affective_system.py, evalatis.py, affective_resonator.py — extracted from the live Lilly system with full documentation.</p>
+        <a href="https://github.com/rmulligan/lilly-steering" target="_blank" class="badge ready">&#10003; Available on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>Ryan Mulligan &mdash; Tacoma, WA &mdash; Open to remote research roles</span>
+      <span><a href="mailto:ryan@mulligan.dev">ryan@mulligan.dev</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>
